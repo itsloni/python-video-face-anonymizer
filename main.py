@@ -20,6 +20,7 @@ while success:
     cv2.addWeighted(faces, 0.4, image, 0.4, 0)
     success, frame = video.read()
     count += 1
+    print(success, count)
     vid_output.write(frame)
 
-
+vid_output.release()
