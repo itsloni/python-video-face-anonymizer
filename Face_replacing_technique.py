@@ -17,7 +17,6 @@ vid_output = cv2.VideoWriter("face_anonymizer.avi", cv2.VideoWriter.fourcc(*"DIV
 count = 0
 while success:
     faces = haar_cascade.detectMultiScale(frame, 1.1, 4)
-    # print(faces)
     for (x, y, w, h) in faces:
         cat_face = cv2.resize(cat_image, (w, h))
         face_region = frame[y:y + h, x:x + w]
