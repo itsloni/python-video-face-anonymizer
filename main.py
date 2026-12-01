@@ -1,11 +1,11 @@
 import cv2
 
 video = cv2.VideoCapture("video-sample.mp4")
-image = cv2.imread("cat face.jpg")
+cat_image = cv2.imread("cat face.jpg")
 success, frame = video.read()
-print(success, frame)
+# print(success, frame)
 fps = video.get(cv2.CAP_PROP_FPS)
-print(fps)
+# print(fps)
 
 height = frame.shape[0]
 width = frame.shape[1]
@@ -17,10 +17,16 @@ vid_output = cv2.VideoWriter("face_anonymizer.avi", cv2.VideoWriter.fourcc(*"DIV
 count = 0
 while success:
     faces = haar_cascade.detectMultiScale(frame, 1.1, 4)
-    cv2.addWeighted(faces, 0.4, image, 0.4, 0)
+    # print(faces)
+    for (x, y, w, h) in faces:
+        cat_face = cv2.resize(cat_image, (w, h))
+
+        face_region = frame[y:y + h, x:x + w]
+        cv2.addWeighted(face, 0.4, image, 1, 0)
+    vid_output.write(frame)
     success, frame = video.read()
     count += 1
     print(success, count)
-    vid_output.write(frame)
+
 
 vid_output.release()
