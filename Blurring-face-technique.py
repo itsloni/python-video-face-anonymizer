@@ -7,7 +7,7 @@ INPUT_VIDEO_PATH = BASE_DIR / "smile.mp4"
 INPUT_HAAR_CASCADE = BASE_DIR / "faces.xml"
 OUTPUT_DIR = BASE_DIR / "blurr-output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-OUTPUT_VIDEO_PATH = OUTPUT_DIR / "smile.mp4"
+OUTPUT_VIDEO_PATH = OUTPUT_DIR / "blurred_smile.avi"
 FILE_LOG = BASE_DIR / "app1.log"
 
 logging.basicConfig(
@@ -22,16 +22,17 @@ logging.basicConfig(
 def main():
     logging.info("starting Anonymizer.....")
     if INPUT_VIDEO_PATH.is_file():
-        video = cv2.VideoCapture("smile.mp4")
+        video = cv2.VideoCapture(INPUT_VIDEO_PATH)
         success, frame = video.read()
+        fps = video.get(cv2.CAP_PROP_FPS)
         if not success or frame is None:
-            logging.error("Failed to read video or cat image. Check that the files are not corrupted.")
+            logging.error("Failed to read input video. Check that the files are not corrupted.")
             return
         height = frame.shape[0]
         width = frame.shape[1]
         if INPUT_HAAR_CASCADE.is_file():
-            haar_cascade = cv2.CascadeClassifier("faces.xml")
-            output_vid = cv2.VideoWriter("blurred_smile.avi", cv2.VideoWriter.fourcc(*"DIVX"), 30, (width, height))
+            haar_cascade = cv2.CascadeClassifier(INPUT_HAAR_CASCADE)
+            output_vid = cv2.VideoWriter(OUTPUT_VIDEO_PATH, cv2.VideoWriter.fourcc(*"DIVX"), fps, (width, height))
             face_blurr(success, haar_cascade, frame, output_vid, video)
         else:
             logging.info("Your Haar cascade file doesn't exist or is not a file")
