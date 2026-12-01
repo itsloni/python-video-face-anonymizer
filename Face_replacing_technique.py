@@ -1,3 +1,5 @@
+import sys
+
 import cv2
 import logging
 from pathlib import Path
@@ -9,6 +11,17 @@ INPUT_HAAR_CASCADE = BASE_DIR / "faces.xml"
 OUTPUT_DIR = BASE_DIR / "output_video"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_VIDEO_PATH = OUTPUT_DIR / "face_anonymizer.avi"
+FILE_LOG = BASE_DIR / "app.log"
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.FileHandler(FILE_LOG),
+        logging.StreamHandler()
+    ]
+)
 
 
 video = cv2.VideoCapture(INPUT_VIDEO_PATH)
