@@ -20,13 +20,12 @@ while success:
     # print(faces)
     for (x, y, w, h) in faces:
         cat_face = cv2.resize(cat_image, (w, h))
-
         face_region = frame[y:y + h, x:x + w]
-        cv2.addWeighted(face, 0.4, image, 1, 0)
+        overlay = cv2.addWeighted(face_region, 0, cat_face, 1, 0)
+        frame[y:y + h, x:x + w] = overlay
     vid_output.write(frame)
     success, frame = video.read()
     count += 1
     print(success, count)
-
 
 vid_output.release()
