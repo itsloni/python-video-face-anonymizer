@@ -24,6 +24,9 @@ def main():
     if INPUT_VIDEO_PATH.is_file():
         video = cv2.VideoCapture("smile.mp4")
         success, frame = video.read()
+        if not success or frame is None:
+            logging.error("Failed to read video or cat image. Check that the files are not corrupted.")
+            return
         height = frame.shape[0]
         width = frame.shape[1]
         if INPUT_HAAR_CASCADE.is_file():
@@ -31,22 +34,23 @@ def main():
             output_vid = cv2.VideoWriter("blurred_smile.avi", cv2.VideoWriter.fourcc(*"DIVX"), 30, (width, height))
             face_blurr(success, haar_cascade, frame, output_vid, video)
         else:
-            logging.info("Your haar cascade file doesn't exist or is not a file")
+            logging.info("Your Haar cascade file doesn't exist or is not a file")
     else:
         logging.error("Your video does not exist or is not a file")
 
+
 def face_blurr(success, haar_cascade, frame, output_vid, video):
+    logging.info("face detection for blurr application has begun.......")
     count = 0
     while success:
         faces = haar_cascade.detectMultiScale(frame, 1.1, 4)
         for (x, y, w, h) in faces:
-            frame[y:y+h, x:x+w] = cv2.blur(frame[y:y+h, x:x+w], (50, 50)) # The 50 is the intensity of the blur the higher, the higher the
-            # blur the lower the number the lower the blur and the more the face is obvious.
+            frame[y:y+h, x:x+w] = cv2.blur(frame[y:y+h, x:x+w], (50, 50)) # The 50 is the intensity of the blur the
+            # higher it is, the higher the blur.
         output_vid.write(frame)
         count += 1
-        print(count)
+        logging.info(f"Frame state: {success}, {count}")
         success, frame = video.read()
-
 
     output_vid.release()
 
