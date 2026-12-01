@@ -13,9 +13,10 @@ while success:
     for (x, y, w, h) in faces:
         frame[y:y+h, x:x+w] = cv2.blur(frame[y:y+h, x:x+w], (50, 50)) # The 50 is the intensity of the blur the higher, the higher the
         # blur the lower the number the lower the blur and the more the face is obvious.
+    output_vid.write(frame)
     count += 1
     print(count)
     success, frame = video.read()
-    output_vid.write(frame)
+
 
 output_vid.release()
