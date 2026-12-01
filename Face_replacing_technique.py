@@ -23,19 +23,24 @@ logging.basicConfig(
     ]
 )
 
+def main():
+    logging.info("Anonymizer started ......")
+    if INPUT_VIDEO_PATH.exists() and INPUT_IMAGE_PATH.exists():
+        video = cv2.VideoCapture(INPUT_VIDEO_PATH)
+        success, frame = video.read()
+        height = frame.shape[0]
+        width = frame.shape[1]
+        fps = video.get(cv2.CAP_PROP_FPS)
+        cat_image = cv2.imread(INPUT_IMAGE_PATH)
+    else:
+        logging.error("Video and/or file does not exist. Please check your directory")
 
-video = cv2.VideoCapture(INPUT_VIDEO_PATH)
-cat_image = cv2.imread(INPUT_IMAGE_PATH)
-success, frame = video.read()
-fps = video.get(cv2.CAP_PROP_FPS)
-
-height = frame.shape[0]
-width = frame.shape[1]
-haar_cascade = cv2.CascadeClassifier(INPUT_HAAR_CASCADE)
-vid_output = cv2.VideoWriter(OUTPUT_VIDEO_PATH, cv2.VideoWriter.fourcc(*"DIVX"), fps, (width, height))
+    haar_cascade = cv2.CascadeClassifier(INPUT_HAAR_CASCADE)
+    vid_output = cv2.VideoWriter(OUTPUT_VIDEO_PATH, cv2.VideoWriter.fourcc(*"DIVX"), fps, (width, height))
+    face_replacing_technique(video, vid_output, haar_cascade, success, frame, cat_image)
 
 
-def face_replacing_technique(success, frame, cat_image):
+def face_replacing_technique(video, vid_output, haar_cascade, success, frame, cat_image):
     count = 0
     while success:
         faces = haar_cascade.detectMultiScale(frame, 1.1, 4)
@@ -54,4 +59,4 @@ def face_replacing_technique(success, frame, cat_image):
 
 
 if __name__ == "__main__":
-    face_replacing_technique(success, frame, cat_image)
+    main()
