@@ -2,19 +2,27 @@ import cv2
 import logging
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_VIDEO_PATH = BASE_DIR / "video-sample.mp4"
+INPUT_IMAGE_PATH = BASE_DIR / "cat face.jpg"
+INPUT_HAAR_CASCADE = BASE_DIR / "faces.xml"
+OUTPUT_DIR = BASE_DIR / "output_video"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_VIDEO_PATH = OUTPUT_DIR / "face_anonymizer.avi"
 
 
-video = cv2.VideoCapture("video-sample.mp4")
-cat_image = cv2.imread("cat face.jpg")
+video = cv2.VideoCapture(INPUT_VIDEO_PATH)
+cat_image = cv2.imread(INPUT_IMAGE_PATH)
 success, frame = video.read()
+fps = video.get(cv2.CAP_PROP_FPS)
 
 height = frame.shape[0]
 width = frame.shape[1]
-haar_cascade = cv2.CascadeClassifier("faces.xml")
-vid_output = cv2.VideoWriter("face_anonymizer.avi", cv2.VideoWriter.fourcc(*"DIVX"), 25, (width, height))
+haar_cascade = cv2.CascadeClassifier(INPUT_HAAR_CASCADE)
+vid_output = cv2.VideoWriter(OUTPUT_VIDEO_PATH, cv2.VideoWriter.fourcc(*"DIVX"), fps, (width, height))
 
 
-def face_replacing_technique():
+def face_replacing_technique(success, frame, cat_image):
     count = 0
     while success:
         faces = haar_cascade.detectMultiScale(frame, 1.1, 4)
@@ -30,5 +38,7 @@ def face_replacing_technique():
 
     vid_output.release()
 
+
+
 if __name__ == "__main__":
-    face_replacing_technique()
+    face_replacing_technique(success, frame, cat_image)
