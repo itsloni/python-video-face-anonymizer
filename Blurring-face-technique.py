@@ -1,4 +1,25 @@
+import sys
+
 import cv2
+from pathlib import Path
+import logging
+
+
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_VIDEO_PATH = BASE_DIR / "smile.mp4"
+OUTPUT_DIR = BASE_DIR / "blurr-output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_VIDEO_PATH = OUTPUT_DIR / "smile.mp4"
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("APP.LOG"),
+        logging.StreamHandler()
+    ]
+)
+
 
 video = cv2.VideoCapture("smile.mp4")
 success, frame = video.read()
